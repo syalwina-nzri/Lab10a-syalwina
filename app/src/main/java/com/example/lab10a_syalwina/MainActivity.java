@@ -1,7 +1,9 @@
 package com.example.lab10a_syalwina;
 
 import android.os.Bundle;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,8 +24,22 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        web = findViewById(R.id.webView);
+        // Enable JavaScript
+        WebSettings webSettings = web.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+        // Ensure links open within the WebView instead of an external browser
+        web.setWebViewClient(new WebViewClient());
+        // Load UiTM YouTube Channel
+        web.loadUrl("https://www.youtube.com/UiTMChannel");
+    }
 
-        web = (WebView) findViewById(R.id.webView);
-        web.loadUrl("https://www.google.com");
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) {
+            web.goBack();
+        } else {
+            super.onBackPressed();
+        }
     }
 }
